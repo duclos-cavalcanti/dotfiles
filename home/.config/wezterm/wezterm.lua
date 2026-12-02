@@ -25,29 +25,55 @@ config.inactive_pane_hsb = { saturation = 1.0, brightness = 1.0 }
 -- tabs
 config.use_fancy_tab_bar = true
 
--- status
-config.status_update_interval = 5000
+-- status: redrawn every 250ms so the COPY badge tracks copy mode promptly;
+-- the disk/ram/cpu scripts still run only every 5s (cached between).
+config.status_update_interval = 250
+
+local INFO_EVERY = 5
+local cache = { at = -INFO_EVERY }
 
 local function info(script)
   local ok, out = wezterm.run_child_process { wezterm.home_dir .. '/.bin/' .. script }
   return ok and out:match '^%s*(.-)%s*$' or '?'
 end
 
+local function system_info()
+  if os.time() - cache.at >= INFO_EVERY then
+    cache = { at = os.time(), disk = info 'disk-info', ram = info 'ram-info', cpu = info 'cpu-info' }
+  end
+  return cache
+end
+
 wezterm.on('update-status', function(window)
   local sep = { Color = config.colors.tab_bar.inactive_tab.fg_color }
-  window:set_right_status(wezterm.format {
+  local s = system_info()
+  local cells = {}
+  if window:active_key_table() == 'copy_mode' then
+    cells = {
+      { Background = { AnsiColor = 'Olive' } },
+      { Foreground = { AnsiColor = 'Black' } },
+      { Attribute = { Intensity = 'Bold' } },
+      { Text = ' COPY ' },
+      'ResetAttributes',
+      { Text = ' ' },
+    }
+  end
+  for _, cell in ipairs {
     { Foreground = { AnsiColor = 'Maroon' } },
-    { Text = ' disk: ' .. info 'disk-info' },
+    { Text = ' disk: ' .. s.disk },
     { Foreground = sep },
     { Text = '  |  ' },
     { Foreground = { AnsiColor = 'Green' } },
-    { Text = 'ram: ' .. info 'ram-info' },
+    { Text = 'ram: ' .. s.ram },
     { Foreground = sep },
     { Text = '  |  ' },
     { Foreground = { AnsiColor = 'Navy' } },
-    { Text = 'cpu: ' .. info 'cpu-info' .. ' ' },
+    { Text = 'cpu: ' .. s.cpu .. ' ' },
     { Text = '  ' },
-  })
+  } do
+    table.insert(cells, cell)
+  end
+  window:set_right_status(wezterm.format(cells))
 end)
 
 -- keyboard
@@ -102,6 +128,9 @@ config.keys = {
       end),
     },
   },
+
+  -- copy mode (vim motions; v/V/Ctrl-v select, y yanks)
+  { key = 'y', mods = 'CMD|CTRL', action = act.ActivateCopyMode },
 
   -- config
   { key = 'r', mods = 'CMD', action = act.ReloadConfiguration },

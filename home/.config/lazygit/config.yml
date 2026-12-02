@@ -1,0 +1,7 @@
+promptToReturnFromSubprocess: false
+customCommands:
+  - key: "!"
+    context: "global"
+    command: "$SHELL"
+    description: "drop into a shell, exit to return"
+    output: terminal

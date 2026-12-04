@@ -6,9 +6,13 @@ local function _mddog()
         vim.notify("mddog: no saved file in this buffer", vim.log.levels.WARN)
         return
     end
-    vim.cmd("botright 30 split")
-    vim.cmd("terminal mdd " .. vim.fn.fnameescape(file))
-    vim.cmd("startinsert")
+    -- mddog renders via the Kitty graphics protocol, which nvim's built-in
+    -- :terminal can't do. Spawn it in a real WezTerm pane instead.
+    if not vim.env.WEZTERM_PANE then
+        vim.notify("mddog: not inside WezTerm", vim.log.levels.WARN)
+        return
+    end
+    vim.fn.jobstart({ "wezterm", "cli", "split-pane", "--right", "--", "mdd", file }, { detach = true })
 end
 
 local function _is_qf_open()

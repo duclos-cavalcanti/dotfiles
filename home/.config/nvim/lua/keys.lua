@@ -1,4 +1,5 @@
 local map = vim.keymap.set
+local term = require("term")
 
 local function _mddog()
     local file = vim.api.nvim_buf_get_name(0)
@@ -7,12 +8,8 @@ local function _mddog()
         return
     end
     -- mddog renders via the Kitty graphics protocol, which nvim's built-in
-    -- :terminal can't do. Spawn it in a real WezTerm pane instead.
-    if not vim.env.WEZTERM_PANE then
-        vim.notify("mddog: not inside WezTerm", vim.log.levels.WARN)
-        return
-    end
-    vim.fn.jobstart({ "wezterm", "cli", "split-pane", "--right", "--", "mdd", file }, { detach = true })
+    -- :terminal can't do. Let term.lua open it in the host's own pane.
+    term.vsplit({ "mdd", file })
 end
 
 local function _is_qf_open()

@@ -4,6 +4,7 @@ cask_args appdir: '/Applications'
 tap "jesseduffield/lazydocker"
 tap "pluk-inc/tap"
 tap "anomalyco/tap"
+tap "qu8n/tap"
 
 # base
 brew "stow"
@@ -28,6 +29,7 @@ brew "rg"
 brew "fd"
 brew "eza"
 brew "bat"
+brew "qu8n/tap/mddog"
 brew "jq"
 brew "yq"
 brew "watch"

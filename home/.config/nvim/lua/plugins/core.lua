@@ -40,16 +40,5 @@ require("mini.snippets").setup({
     mappings = { expand = "<C-k>" },
 })
 
--- Diff
-require("mini.diff").setup({
-    -- Default apply/reset are `gh`/`gH`; `gh` collides with LSP signature_help
-    -- (core.lua). Move hunk actions under the <leader>g git namespace. Hunk
-    -- navigation stays on ]h / [h (mini.diff defaults).
-    mappings = {
-        apply = "<leader>gh",
-        reset = "<leader>gH",
-    },
-})
-
 -- Git
 require("mini.git").setup()

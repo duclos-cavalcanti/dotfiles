@@ -122,7 +122,6 @@ map("n", "<leader>r", _run_prompt, { desc = "Run a command in a hidden terminal"
 map("n", "<leader>o", _mddog, { silent = true, desc = "Preview buffer in mddog" })
 map("n", "<C-n>", _qf_next, { silent = true, desc = "Next quickfix item" })
 map("n", "<C-p>", _qf_prev, { silent = true, desc = "Prev quickfix item" })
-map("n", "<leader>gp", function() MiniDiff.toggle_overlay() end, { desc = "Git: toggle hunk overlay" })
 map({ "n", "x" }, "<leader>gb", function() MiniGit.show_at_cursor() end, { desc = "Git: blame / show at cursor" })
 map("n", "<leader>sf",  _search_files, { desc = "Find files (hidden + ignored)" })
 map("n", "<leader>sg", function() MiniPick.builtin.grep_live() end, { desc = "Live grep" })

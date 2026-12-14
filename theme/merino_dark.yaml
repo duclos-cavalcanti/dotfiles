@@ -1,0 +1,53 @@
+scheme: "Merino Dark"
+author: "Rex Merino Dark (terminal, verbatim) + inferred base16 -- macfiles"
+
+# --- terminal: 16 ANSI colors + UI, ground truth (copied verbatim from the
+#     source theme; here Rex's built-in Merino Dark). Consumed by `base16 ghostty`.
+background: "0d1117"
+foreground: "e6edf3"
+cursor: "2f81f7"
+cursor-text: "eff8ff"
+selection-background: "e6edf3"
+selection-foreground: "0d1117"
+color00: "484f58"
+color01: "ff7b72"
+color02: "3fb950"
+color03: "d29922"
+color04: "58a6ff"
+color05: "bc8cff"
+color06: "39c5cf"
+color07: "b1bac4"
+color08: "6e7681"
+color09: "ffa198"
+color10: "56d364"
+color11: "e3b341"
+color12: "79c0ff"
+color13: "d2a8ff"
+color14: "56d4dd"
+color15: "ffffff"
+
+# --- base16: for mini.base16 (nvim), consumed by `base16 lua`. A mix of direct
+#     copies from the 16 above and inferred slots:
+#       copies : 08<-color1 0A<-color3 0B<-color2 0C<-color6 0D<-color4 0E<-color5
+#                09<-color9 00<-background 03<-color8 05<-foreground 07<-color15
+#       inferred: 01 02 04 06 (dark->light ramp, from GitHub's dark canvas), 0F (coral).
+#     Deviations from the Broadcast exemplar's copy set, forced by this source:
+#       - 02 is NOT selection-background: Merino's selection is inverted (near-white
+#         e6edf3 over dark), which would make base02 a light surface on a dark base00.
+#       - 04 is NOT cursor-text: eff8ff is near-white, too bright for the dim slot.
+base00: "0d1117"
+base01: "161b22"
+base02: "30363d"
+base03: "6e7681"
+base04: "8b949e"
+base05: "e6edf3"
+base06: "f0f6fc"
+base07: "ffffff"
+base08: "ff7b72"
+base09: "ffa198"
+base0A: "d29922"
+base0B: "3fb950"
+base0C: "39c5cf"
+base0D: "58a6ff"
+base0E: "bc8cff"
+base0F: "f78166"

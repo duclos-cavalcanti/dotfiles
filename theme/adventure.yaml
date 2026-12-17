@@ -1,0 +1,55 @@
+scheme: "Adventure"
+author: "Ghostty Adventure (terminal, verbatim) + usability-derived base16 -- macfiles"
+
+# --- terminal: 16 ANSI colors + UI, ground truth (copied verbatim from the
+#     source theme; here Ghostty's built-in Adventure). Consumed by `base16 ghostty`.
+background: "040404"
+foreground: "feffff"
+cursor: "feffff"
+cursor-text: "000000"
+selection-background: "606060"
+selection-foreground: "ffffff"
+color00: "040404"
+color01: "d84a33"
+color02: "5da602"
+color03: "eebb6e"
+color04: "417ab3"
+color05: "e5c499"
+color06: "bdcfe5"
+color07: "dbded8"
+color08: "685656"
+color09: "d76b42"
+color10: "99b52c"
+color11: "ffb670"
+color12: "97d7ef"
+color13: "aa7900"
+color14: "bdcfe5"
+color15: "e4d5c7"
+
+# --- base16: for mini.base16 (nvim), consumed by `base16 lua`. DARK scheme ->
+#     ramp runs dark -> light (base00 darkest bg -> base07 lightest text).
+#       ramp   : 00 bg; 02<-selection-background (a neutral mid-gray, usable as
+#                the visual-selection surface); 03<-color8 (warm comment gray);
+#                05 uses color15 (e4d5c7, warm off-white) rather than the near-pure
+#                fg feffff, to leave headroom for 06/07; 01/04/06 inferred (warm ramp).
+#       accents: 08<-color1 09<-color9 0A<-color3 0B<-color2 0D<-color4.
+#                Adventure is a warm, earthy palette with no true cyan or magenta:
+#                  - 0C (cyan) <- color12, its nearest (light sky blue).
+#                  - 0E (keywords) <- color5 (e5c499, tan); there is no purple slot.
+#                  - 0F (deprecated/brown) <- color13 (aa7900, dark gold).
+base00: "040404"
+base01: "1a1515"
+base02: "606060"
+base03: "685656"
+base04: "9a8d87"
+base05: "e4d5c7"
+base06: "f2ebe1"
+base07: "feffff"
+base08: "d84a33"
+base09: "d76b42"
+base0A: "eebb6e"
+base0B: "5da602"
+base0C: "97d7ef"
+base0D: "417ab3"
+base0E: "e5c499"
+base0F: "aa7900"

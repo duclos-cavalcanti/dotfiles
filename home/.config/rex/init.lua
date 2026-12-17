@@ -32,6 +32,16 @@ rex.bind("ctrl+cmd+right", "pane.resize", { direction = "right" })
 rex.bind("ctrl+shift+cmd+,", "client.tab.move", { direction = "backward" })
 rex.bind("ctrl+shift+cmd+.", "client.tab.move", { direction = "forward" })
 rex.bind("cmd+r", "client.config.reload")
+rex.bind("ctrl+cmd+y", "pane.copy_mode.enter")
 
 -- Ghostty (only key not shared with WezTerm)
 rex.bind("ctrl+cmd+=", "pane.balance")
+
+-- Send ctrl+enter to the program as a plain Enter, instead of the CSI-u /
+-- kitty-keyboard escape it would otherwise emit.
+rex.bind("ctrl+enter", "pane.send_key", { key = "enter" })
+
+-- Override Rex's default cmd+enter (pane.split.auto) with a no-op: the config
+-- layer outranks client defaults, and returning true consumes the key, so the
+-- pane no longer splits.
+rex.bind("cmd+enter", function() return true end)

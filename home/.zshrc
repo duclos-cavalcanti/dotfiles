@@ -197,6 +197,11 @@ alias tv='NVIM_APPNAME=nvim-test nvim'
 alias g='git status'
 alias lg='lazygit'
 
+# Ghostty ships its CLI inside the app bundle, not on PATH.
+if [[ -x /Applications/Ghostty.app/Contents/MacOS/ghostty ]]; then
+    alias ghostty='/Applications/Ghostty.app/Contents/MacOS/ghostty'
+fi
+
 if command -v bat &>/dev/null || command -v batcat &>/dev/null; then
     alias cat='bat -p'
 fi

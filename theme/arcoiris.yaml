@@ -1,0 +1,57 @@
+scheme: "Arcoiris"
+author: "Ghostty Arcoiris (terminal, verbatim) + usability-derived base16 -- macfiles"
+
+# --- terminal: 16 ANSI colors + UI, ground truth (copied verbatim from the
+#     source theme; here Ghostty's built-in Arcoiris). Consumed by `base16 ghostty`.
+background: "201f1e"
+foreground: "eee4d9"
+cursor: "872929"
+cursor-text: "fffbf2"
+selection-background: "25524a"
+selection-foreground: "f3fffd"
+color00: "333333"
+color01: "da2700"
+color02: "12c258"
+color03: "ffc656"
+color04: "518bfc"
+color05: "e37bd9"
+color06: "63fad5"
+color07: "bab2b2"
+color08: "777777"
+color09: "ffb9b9"
+color10: "e3f6aa"
+color11: "ffddaa"
+color12: "b3e8f3"
+color13: "cbbaf9"
+color14: "bcffc7"
+color15: "efefef"
+
+# --- base16: for mini.base16 (nvim), consumed by `base16 lua`. DARK scheme ->
+#     ramp runs dark -> light (base00 darkest bg -> base07 lightest text).
+#       ramp   : 00 bg; 02<-selection-background (the teal visual-selection
+#                surface, so nvim's Visual matches the terminal's selection);
+#                03<-color8 (mid gray comment); 05<-foreground; 01/04/06 inferred
+#                on the warm ramp (01 lightened bg, 06 between 05 and 07, 07<-cursor-text).
+#       accents: 08<-color1 09<-color9 0A<-color3 0B<-color2 0C<-color6 0D<-color4
+#                0E<-color5. Arcoiris is a full-spectrum palette with a true cyan
+#                (color6) and magenta (color5), so those slots map directly.
+#                  - 09 (orange) <- color9 (ffb9b9, light salmon); the palette has
+#                    no distinct orange, so the nearest warm red stands in.
+#                  - 0F (deprecated/brown) <- cursor-color (872929, maroon), the
+#                    only brown-ish hue in the theme.
+base00: "201f1e"
+base01: "2e2c2a"
+base02: "25524a"
+base03: "777777"
+base04: "a69e96"
+base05: "eee4d9"
+base06: "f4ede5"
+base07: "fffbf2"
+base08: "da2700"
+base09: "ffb9b9"
+base0A: "ffc656"
+base0B: "12c258"
+base0C: "63fad5"
+base0D: "518bfc"
+base0E: "e37bd9"
+base0F: "872929"

@@ -2,11 +2,17 @@ local vim = vim
 
 local ref = require("agentic.ref")
 
--- Backend: wezterm when nvim runs in a WezTerm pane outside tmux; tmux
--- otherwise (also when in neither, so :AgenticRegister can still reach a
--- tmux server).
+-- Backend, by the mux nvim is in: tmux first (the inner mux wins even inside
+-- Rex/WezTerm), then Rex, then WezTerm. tmux otherwise (also when in none, so
+-- :AgenticRegister can still reach a tmux server).
 local function backend()
-    if (vim.env.TMUX or "") == "" and (vim.env.WEZTERM_PANE or "") ~= "" then
+    if (vim.env.TMUX or "") ~= "" then
+        return require("agentic.tmux")
+    end
+    if (vim.env.REX_BLOCK or "") ~= "" then
+        return require("agentic.rex")
+    end
+    if (vim.env.WEZTERM_PANE or "") ~= "" then
         return require("agentic.wezterm")
     end
     return require("agentic.tmux")

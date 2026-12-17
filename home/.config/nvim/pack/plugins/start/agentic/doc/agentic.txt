@@ -1,11 +1,11 @@
-*agentic.txt*    Send file/selection refs to a claude pane in tmux or WezTerm
+*agentic.txt*    Send file/selection refs to a claude pane in tmux/Rex/WezTerm
 
 ==============================================================================
 INTRODUCTION                                              *agentic-introduction*
 
 agentic forwards a reference to the current file (or visual selection) into a
-running claude on a tmux or WezTerm pane, then focuses that pane. It talks to
-the tmux server (or `wezterm cli`) directly.
+running claude on a tmux, Rex, or WezTerm pane, then focuses that pane. It
+talks to the tmux server (or the `rex` / `wezterm` CLI) directly.
 
 Reference format mirrors GitHub-style anchors:
 
@@ -18,10 +18,12 @@ Paths are relative to the git root when available, else to cwd.
 ==============================================================================
 BACKENDS                                                       *agentic-backends*
 
-nvim in a WezTerm pane outside tmux ($WEZTERM_PANE set, $TMUX unset) uses the
-wezterm backend; anything else uses tmux. Below, "scope" is a tmux session or a
-WezTerm workspace. WezTerm panes running claude are found via `ps` (the
-foreground process of the pane's tty).
+Backend by the mux nvim is in, in order: $TMUX set → tmux (the inner mux wins
+even inside Rex/WezTerm); else $REX_BLOCK set → rex; else $WEZTERM_PANE set →
+wezterm; else tmux. "scope" is a tmux session, a Rex session, or a WezTerm
+workspace. claude panes are found by their foreground process: tmux via
+`pane_current_command`, Rex via each block's `process` method, WezTerm via
+`ps` on the pane's tty.
 
 ==============================================================================
 TARGETING                                                     *agentic-targeting*
@@ -36,8 +38,9 @@ re-register or the pane stops running claude, at which point sends warn once
 and go back to prompting.
 
 Delivery has no trailing Enter — review, then submit yourself. tmux:
-load-buffer + paste-buffer, then select-pane. WezTerm: send-text --no-paste,
-then activate-tab + activate-pane.
+load-buffer + paste-buffer, then select-pane. Rex: `rex send`, then
+`rex block focus`. WezTerm: send-text --no-paste, then activate-tab +
+activate-pane.
 
 ==============================================================================
 COMMANDS                                                      *agentic-commands*

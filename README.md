@@ -32,44 +32,19 @@ cd ~/.dotfiles
 
 ## 3. Theming
 
-Theme schemes are YAML in `theme/` (repo root, not stowed) — the source library.
-Each scheme carries two blocks (see `theme/andromeda.yaml`, the exemplar):
-
-- **terminal** — the 16 ANSI colors + UI (`background`/`foreground`/`cursor`/
-  `selection-*`), copied *verbatim* from the source theme. Consumed by ghostty.
-- **base16** — `base00`–`base0F` for nvim (mini.base16): a mix of direct copies
-  from the 16 above and inferred slots (ramp steps + `base09`/`base0F`, which
-  have no ANSI equivalent).
-
-Both nvim and ghostty consume one active slot named `custom`. Switch schemes with
-the `theme.sh` helper (a repo tool, run from the repo root like `stow.sh`), then
-reload (ghostty reload-config keybind; restart nvim):
+Schemes are YAML in `theme/schemes/` (not stowed; see `andromeda.yaml`). Each has
+two blocks: **terminal** (16 ANSI colors + UI, verbatim → ghostty) and **base16**
+(`base00`–`base0F` → nvim/mini.base16). Both render into one `custom` slot.
 
 ```bash
-./theme.sh <scheme>   # render <scheme> into the custom slot for both consumers
-./theme.sh            # print the active scheme + list available ones
+./theme/theme.sh <scheme>   # activate; then reload ghostty, restart nvim
+./theme/theme.sh            # show active + list available
 ```
 
-To seed a new scheme's terminal block, inspect any built-in ghostty theme's 16
-palette values (`ghostty +list-themes` to browse names):
+Seed a new scheme's terminal block from a built-in ghostty theme (`ghostty
++list-themes`): `cat /Applications/Ghostty.app/Contents/Resources/ghostty/themes/<name>`.
 
-```bash
-cat /Applications/Ghostty.app/Contents/Resources/ghostty/themes/<name>
-```
-
-## 4. AI (Local)
-
-Install ollama and opencode, then pull a model:
-
-```bash
-brew install ollama opencode
-ollama serve &
-ollama pull qwen2.5-coder:7b
-```
-
-Launch opencode and set provider to **Ollama**, select the pulled model.
-
-## 5. License
+## 4. License
 
 Released under the MIT license. See [LICENSE](LICENSE).
 

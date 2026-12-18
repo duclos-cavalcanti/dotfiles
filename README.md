@@ -30,19 +30,17 @@ cd ~/.dotfiles
 - **eza** _(ls)_
 - **bat** _(cat)_
 
-## 3. Theming
+## 3. Themes
 
-Schemes are YAML in `theme/schemes/` (not stowed; see `andromeda.yaml`). Each has
-two blocks: **terminal** (16 ANSI colors + UI, verbatim → ghostty) and **base16**
-(`base00`–`base0F` → nvim/mini.base16). Both render into one `custom` slot.
+Color schemes for rex + ghostty + nvim, driven by `theme/theme.sh` and 
+examples found in `theme/schemes/` as YAML files.
 
 ```bash
-./theme/theme.sh <scheme>   # activate; then reload ghostty, restart nvim
-./theme/theme.sh            # show active + list available
+./theme/theme.sh <scheme>   # activate
+./theme/theme.sh            # list
+# ghostty +list-themes to visualize
+# cat /Applications/Ghostty.app/Contents/Resources/ghostty/themes/<name>
 ```
-
-Seed a new scheme's terminal block from a built-in ghostty theme (`ghostty
-+list-themes`): `cat /Applications/Ghostty.app/Contents/Resources/ghostty/themes/<name>`.
 
 ## 4. License
 

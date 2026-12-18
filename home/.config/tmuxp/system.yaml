@@ -1,6 +1,6 @@
 # tmuxp: reproduce the `system` session.  Load with: tmuxp load system
 session_name: system
-start_directory: ~/.macfiles
+start_directory: ~/.dotfiles
 
 windows:
   - window_name: zsh

@@ -17,8 +17,8 @@ ROOT=$(cd -- "$DIR/.." && pwd)
 SCHEMES_DIR="$DIR/schemes"
 CURRENT="$DIR/current"
 BASE16="$ROOT/home/.bin/base16"
-NVIM_LUA="$ROOT/home/.config/nvim/lua/theme/custom.lua"
-GHOSTTY="$ROOT/home/.config/ghostty/themes/custom"
+NVIM_LUA="$ROOT/home/.config/nvim/lua/theme/current.lua"
+GHOSTTY="$ROOT/home/.config/ghostty/themes/current"
 REX="$ROOT/home/.config/rex/theme/current"
 
 list() {

@@ -4,14 +4,9 @@
 local leader = "ctrl+cmd+"
 
 -- Panes — focus
-rex.bind(leader .. "o", "pane.focus_previous")
-rex.bind(leader .. "shift+o", "pane.focus_next")
-
+rex.bind(leader .. "o", "pane.focus_next")
+rex.bind(leader .. "shift+o", "pane.focus_previous")
 rex.bind(leader .. "enter", "pane.zoom")
-rex.bind(leader .. "k", "pane.focus", { direction = "up" })
-rex.bind(leader .. "j", "pane.focus", { direction = "down" })
-rex.bind(leader .. "h", "pane.focus", { direction = "left" })
-rex.bind(leader .. "l", "pane.focus", { direction = "right" })
 
 -- Panes — resize
 rex.bind(leader .. "up", "pane.resize", { direction = "up" })
@@ -28,6 +23,10 @@ rex.bind(leader .. "y", "pane.copy_mode.enter")
 -- Tabs — reorder
 rex.bind(leader .. "shift+,", "client.tab.move", { direction = "backward" })
 rex.bind(leader .. "shift+.", "client.tab.move", { direction = "forward" })
+
+-- Tabs — rename (ctrl+cmd)
+rex.bind(leader .. "l", "client.tab.rename")
+
 
 -- Sessions (ctrl+cmd)
 rex.bind(leader .. "s", "session.switch")
@@ -57,8 +56,5 @@ end
 rex.bind(leader .. "b", "client.navigate.back")
 rex.bind(leader .. "shift+b", "client.navigate.forward")
 
--- Tabs — rename (ctrl+cmd)
-rex.bind(leader .. "t", "client.tab.rename")
-
--- Config reload (cmd+r, from WezTerm)
+-- Config reload
 rex.bind("cmd+r", "client.config.reload")
